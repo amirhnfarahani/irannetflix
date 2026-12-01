@@ -1,0 +1,217 @@
+/* iranflix/assets/css/main.css */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: 13 13 13;
+  --bg-card: 26 26 26;
+  --bg-elevated: 36 36 36;
+  --text-primary: 255 255 255;
+  --text-secondary: 179 179 179;
+  --text-muted: 115 115 115;
+  color-scheme: dark;
+}
+
+html.light {
+  --bg-primary: 243 244 246;
+  --bg-card: 255 255 255;
+  --bg-elevated: 229 231 235;
+  --text-primary: 15 23 42;
+  --text-secondary: 51 65 85;
+  --text-muted: 100 116 139;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg-primary text-text-primary font-vazir transition-colors duration-200;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--bg-primary));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #E50914;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E50914;
+    outline-offset: 2px;
+  }
+}
+
+/* Light mode adjustments for translucent dark-first utility classes */
+html.light .border-white\/5 {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+html.light .border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+html.light .border-white\/20 {
+  border-color: rgba(15, 23, 42, 0.18) !important;
+}
+html.light .bg-white\/5 {
+  background-color: rgba(15, 23, 42, 0.04) !important;
+}
+html.light .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.07) !important;
+}
+html.light .hover\:bg-white\/5:hover {
+  background-color: rgba(15, 23, 42, 0.06) !important;
+}
+html.light .hover\:bg-white\/10:hover {
+  background-color: rgba(15, 23, 42, 0.1) !important;
+}
+html.light .hover\:bg-white\/20:hover {
+  background-color: rgba(15, 23, 42, 0.14) !important;
+}
+html.light .bg-bg-card {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+html.light .skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 1000px 100%;
+}
+/* کنتراست بالای رنگ‌های وضعیت و نشان‌ها روی پس‌زمینه روشن */
+html.light .text-gold {
+  color: #b45309 !important;
+}
+html.light .text-green-400 {
+  color: #15803d !important;
+}
+html.light .text-red-400 {
+  color: #dc2626 !important;
+}
+html.light .text-blue-300 {
+  color: #1d4ed8 !important;
+}
+html.light .bg-gold\/20 {
+  background-color: rgba(217, 119, 6, 0.14) !important;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #E50914;
+}
+
+@layer components {
+  .cinema-row {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding-block: 1rem;
+    padding-inline: 1rem;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #555 rgb(var(--bg-primary));
+    direction: rtl;
+  }
+
+  .cinema-row::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .movie-card {
+    flex-shrink: 0;
+    position: relative;
+    cursor: pointer;
+    transition: transform 250ms ease, box-shadow 250ms ease;
+    transform-origin: center bottom;
+    will-change: transform;
+  }
+
+  .movie-card:hover {
+    transform: scale(1.08) rotate(-2deg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    z-index: 10;
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, #1A1A1A 25%, #242424 50%, #1A1A1A 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite linear;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  textarea,
+  select {
+    direction: rtl;
+    text-align: right;
+  }
+
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: opacity 0.25s ease;
+  }
+
+  .fade-enter-from,
+  .fade-leave-to {
+    opacity: 0;
+  }
+
+  .rtl-flip {
+    transform: scaleX(-1);
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  }
+
+  .backdrop-cinema {
+    backdrop-filter: blur(8px) saturate(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .movie-card:hover {
+    transform: none;
+  }
+}
+
+.movie-row {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  scroll-behavior: smooth;
+}
