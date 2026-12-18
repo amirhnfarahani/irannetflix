@@ -1,11 +1,11 @@
-# ایران‌نتفلیکس (IranNetflix)
+# IranNetflix
 
-پلتفرم نمایش فیلم و سریال با معماری فول‌استک (**ASP.NET Core (.NET 10) + Entity Framework Core + SQL Server** در بک‌اند و **Nuxt 3 + Vue 3 + Pinia + Tailwind CSS** در فرانت‌اند).
+A full-stack movie and TV series streaming platform built with **ASP.NET Core (.NET 10) + Entity Framework Core + SQL Server** on the backend and **Nuxt 3 + Vue 3 + Pinia + Tailwind CSS** on the frontend.
 
-## اجرای پروژه
+## Getting Started
 
-### ۱. اجرای بک‌اند (ASP.NET Core + SQL Server)
-در پوشه‌ی `IranNetflix.Api`، رشته اتصال `DefaultConnection` در فایل `appsettings.json` را مطابق SQL Server سیستم خود بررسی کنید (پیش‌فرض روی LocalDB است) و سپس اجرا کنید:
+### 1. Run the Backend (ASP.NET Core + SQL Server)
+In the `IranNetflix.Api` folder, verify the `DefaultConnection` connection string in `appsettings.json` matches your local SQL Server instance (defaults to LocalDB), then run:
 
 ```bash
 cd IranNetflix.Api
@@ -13,31 +13,31 @@ dotnet restore
 dotnet run
 ```
 
-در اولین اجرا، دیتابیس `IranNetflixDb` و جداول آن ساخته شده و کاربران و فیلم‌های اولیه به‌صورت خودکار وارد دیتابیس می‌شوند.
-- مستندات تعاملی API (Scalar): `http://localhost:5257/scalar/v1`
+On first launch, the `IranNetflixDb` database and its tables are created automatically, and initial users and movies are seeded into the database.
+- Interactive API documentation (Scalar): `http://localhost:5257/scalar/v1`
 
-*(اختیاری) برای ایجاد Migration رسمی EF Core:*
+*(Optional) To create and apply official EF Core migrations:*
 ```bash
 dotnet ef migrations add InitialCreate
 dotnet ef database update
 ```
 
-### ۲. اجرای فرانت‌اند (Nuxt 3)
-فایل `.env` از قبل روی `NUXT_PUBLIC_USE_BACKEND=true` تنظیم شده است. در ریشه‌ی پروژه اجرا کنید:
+### 2. Run the Frontend (Nuxt 3)
+The `.env` file is pre-configured with `NUXT_PUBLIC_USE_BACKEND=true`. From the project root, run:
 
 ```bash
 npm install
 npm run dev
 ```
 
-سپس آدرس `http://localhost:3000` را در مرورگر باز کنید.
+Then open `http://localhost:3000` in your browser.
 
-## حساب‌های آزمایشی
-- **مدیر:** `admin@irannetflix.ir` / `admin1234`
-- **کاربر عادی:** `user@irannetflix.ir` / `user1234`
+## Demo Accounts
+- **Admin:** `admin@irannetflix.ir` / `admin1234`
+- **Standard User:** `user@irannetflix.ir` / `user1234`
 
-## ساختار پروژه
-- `IranNetflix.Api/` بک‌اند ASP.NET Core (کنترلرها، مدل‌ها، DTOها، `AppDbContext` و `DbSeeder`)
-- `pages/` صفحات عمومی، پنل کاربری (`/panel`) و پنل مدیریت (`/admin`)
-- `components/` کامپوننت‌های رابط کاربری (پلیر ویدیو Plyr/HLS، کارت فیلم، دانلود و زیرنویس)
-- `stores/` و `composables/useApi.ts` مدیریت وضعیت و ارتباط با API بک‌اند
+## Project Structure
+- `IranNetflix.Api/` — ASP.NET Core backend (controllers, models, DTOs, `AppDbContext`, and `DbSeeder`)
+- `pages/` — Public pages, user panel (`/panel`), and admin dashboard (`/admin`)
+- `components/` — UI components (Plyr/HLS video player, movie cards, download section, and subtitles)
+- `stores/` & `composables/useApi.ts` — State management and backend API integration
